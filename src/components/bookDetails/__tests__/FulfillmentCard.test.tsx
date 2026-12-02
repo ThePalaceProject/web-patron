@@ -174,12 +174,12 @@ describe("ReservableBook", () => {
     ).toBeInTheDocument();
   });
 
-  test("displays reserve button", async () => {
+  test("displays hold button", async () => {
     setup(<FulfillmentCard book={reservableBook} />);
-    const reserveButton = await screen.findByRole("button", {
-      name: /Reserve/i
+    const holdButton = await screen.findByRole("button", {
+      name: "Place Hold"
     });
-    expect(reserveButton).toBeInTheDocument();
+    expect(holdButton).toBeInTheDocument();
   });
 
   test.each([
@@ -218,11 +218,13 @@ describe("ReservableBook", () => {
       copies: undefined
     });
     setup(<FulfillmentCard book={bookWithQueue} />);
-    expect(screen.getByRole("button", { name: "Reserve" })).toBeInTheDocument();
+    expect(
+      screen.getByRole("button", { name: "Place Hold" })
+    ).toBeInTheDocument();
     expect(screen.getByText("Unavailable")).toBeInTheDocument();
   });
 
-  test("shows reserve button which fetches book", async () => {
+  test("shows place hold button which fetches book", async () => {
     const problem: ProblemDocument = {
       detail: "Can't do that",
       title: "Nope",
@@ -232,14 +234,16 @@ describe("ReservableBook", () => {
     setup(<FulfillmentCard book={reservableBook} />, {
       user: { isAuthenticated: true }
     });
-    const reserveButton = await screen.findByText("Reserve");
+    const reserveButton = await screen.findByText("Place Hold");
     expect(reserveButton).toBeInTheDocument();
 
-    // click borrow
+    // click hold
     fireEvent.click(reserveButton);
 
-    // the borrow button should be gone now
-    await waitForElementToBeRemoved(() => screen.queryByText("Reserving..."));
+    // the hold button should be gone now
+    await waitForElementToBeRemoved(() =>
+      screen.queryByText("Placing Hold...")
+    );
     expect(screen.getByText("Error: Can't do that"));
   });
 });
@@ -257,7 +261,7 @@ describe("ReservedBook", () => {
     }
   });
 
-  test("displays cancel reservation button that calls apropriate url", async () => {
+  test("displays cancel hold button that calls apropriate url", async () => {
     const unreservedBook = mergeBook<BorrowableBook>({
       status: "borrowable",
       borrowUrl: "/borrow"
@@ -265,7 +269,7 @@ describe("ReservedBook", () => {
     mockFetchBook.mockResolvedValue(unreservedBook);
     setup(<FulfillmentCard book={reservedBook} />);
     const revokeButton = await screen.findByRole("button", {
-      name: "Cancel Reservation"
+      name: "Cancel Hold"
     });
     expect(revokeButton).toBeInTheDocument();
 
@@ -288,7 +292,7 @@ describe("ReservedBook", () => {
     expect(mockSetBook).toHaveBeenCalledWith(unreservedBook, reservedBook.id);
   });
 
-  test("announces the cancelled reservation with the book title", async () => {
+  test("announces the cancelled hold with the book title", async () => {
     const unreservedBook = mergeBook<BorrowableBook>({
       status: "borrowable",
       borrowUrl: "/borrow"
@@ -296,7 +300,7 @@ describe("ReservedBook", () => {
     mockFetchBook.mockResolvedValue(unreservedBook);
     setup(<FulfillmentCard book={reservedBook} />);
 
-    fireEvent.click(screen.getByRole("button", { name: "Cancel Reservation" }));
+    fireEvent.click(screen.getByRole("button", { name: "Cancel Hold" }));
     await waitFor(() =>
       expect(mockSetBook).toHaveBeenCalledWith(unreservedBook, reservedBook.id)
     );
@@ -305,11 +309,11 @@ describe("ReservedBook", () => {
     });
 
     expect(screen.getByRole("status")).toHaveTextContent(
-      "Reservation for The Mayan Secrets cancelled."
+      "Hold for The Mayan Secrets cancelled."
     );
   });
 
-  test("handles cancel reservation errors", async () => {
+  test("handles cancel hold errors", async () => {
     const problem: ProblemDocument = {
       detail: "Can't do that",
       title: "Nope",
@@ -318,7 +322,7 @@ describe("ReservedBook", () => {
     mockFetchBook.mockRejectedValue(new ServerError("/revoke", 418, problem));
     setup(<FulfillmentCard book={reservedBook} />);
     const revokeButton = await screen.findByRole("button", {
-      name: "Cancel Reservation"
+      name: "Cancel Hold"
     });
     expect(revokeButton).toBeInTheDocument();
 
@@ -336,7 +340,7 @@ describe("ReservedBook", () => {
 
     expect(await screen.findByText("Error: Can't do that")).toBeInTheDocument();
     expect(
-      await screen.findByRole("button", { name: "Cancel Reservation" })
+      await screen.findByRole("button", { name: "Cancel Hold" })
     ).toBeInTheDocument();
   });
 

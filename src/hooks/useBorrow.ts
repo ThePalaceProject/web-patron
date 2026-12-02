@@ -28,10 +28,10 @@ export default function useBorrow(
 
   const loadingText = isBorrow
     ? t("actions.borrowing", "Borrowing...")
-    : t("actions.reserving", "Reserving...");
+    : t("actions.placingHold", "Placing Hold...");
   const buttonLabel = isBorrow
     ? t("actions.borrow", "Borrow")
-    : t("actions.reserve", "Reserve");
+    : t("actions.placeHold", "Place Hold");
 
   const borrowOrReserve = async (url: string) => {
     clearError();

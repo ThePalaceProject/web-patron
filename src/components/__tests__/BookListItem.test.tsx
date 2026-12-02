@@ -168,12 +168,12 @@ describe("ReservableBook", () => {
     ).toBeInTheDocument();
   });
 
-  test("displays reserve button", () => {
+  test("displays hold button", () => {
     setup(<BookListItem book={reservableBook} />);
-    const reserveButton = screen.getByRole("button", {
-      name: "Reserve"
+    const holdButton = screen.getByRole("button", {
+      name: "Place Hold"
     });
-    expect(reserveButton).toBeInTheDocument();
+    expect(holdButton).toBeInTheDocument();
   });
 
   test("shows loading state when borrowing, borrows, and revalidates loans", async () => {
@@ -189,7 +189,7 @@ describe("ReservableBook", () => {
     });
 
     // click borrow
-    fireEvent.click(screen.getByText("Reserve"));
+    fireEvent.click(screen.getByText("Place Hold"));
     expect(mockFetchBook).toHaveBeenCalledTimes(1);
     expect(mockFetchBook).toHaveBeenCalledWith(
       "/reserve",
@@ -197,7 +197,7 @@ describe("ReservableBook", () => {
       "user-token"
     );
     const borrowButton = screen.getByRole("button", {
-      name: /Reserving.../i
+      name: "Placing Hold..."
     });
     expect(borrowButton).toBeInTheDocument();
     expect(borrowButton).toHaveAttribute("disabled", "");
@@ -208,7 +208,7 @@ describe("ReservableBook", () => {
     );
   });
 
-  test("announces patron place in hold queue after reserving", async () => {
+  test("announces patron place in hold queue after placing hold", async () => {
     const mockSetBook = jest.fn();
 
     const reservedBook = fixtures.mergeBook<ReservedBook>({
@@ -229,8 +229,7 @@ describe("ReservableBook", () => {
       }
     });
 
-    // click reserve
-    fireEvent.click(screen.getByText("Reserve"));
+    fireEvent.click(screen.getByText("Place Hold"));
 
     await waitFor(() => expect(mockSetBook).toHaveBeenCalledWith(reservedBook));
     act(() => {
@@ -256,20 +255,20 @@ describe("ReservedBook", () => {
     }
   });
 
-  test("displays reserved status and string ", () => {
+  test("displays hold status and string ", () => {
     setup(<BookListItem book={reservedBook} />);
-    expect(screen.getByText("Reserved"));
+    expect(screen.getByText("Hold Placed"));
   });
 
-  test("allows cancelling reservation", async () => {
+  test("allows cancelling hold", async () => {
     const unreservedBook = mergeBook<BorrowableBook>({
       status: "borrowable",
       borrowUrl: "/borrow"
     });
     mockFetchBook.mockResolvedValue(unreservedBook);
     setup(<BookListItem book={reservedBook} />);
-    expect(screen.getByText("Reserved"));
-    const cancel = screen.getByRole("button", { name: "Cancel Reservation" });
+    expect(screen.getByText("Hold Placed"));
+    const cancel = screen.getByRole("button", { name: "Cancel Hold" });
     expect(cancel).toBeInTheDocument();
 
     fireEvent.click(cancel);
@@ -289,11 +288,11 @@ describe("ReservedBook", () => {
     );
 
     expect(
-      await screen.findByRole("button", { name: "Cancel Reservation" })
+      await screen.findByRole("button", { name: "Cancel Hold" })
     ).toBeInTheDocument();
   });
 
-  test("announces the cancelled reservation", async () => {
+  test("announces the cancelled hold", async () => {
     const unreservedBook = mergeBook<BorrowableBook>({
       status: "borrowable",
       borrowUrl: "/borrow"
@@ -301,7 +300,7 @@ describe("ReservedBook", () => {
     mockFetchBook.mockResolvedValue(unreservedBook);
     setup(<BookListItem book={reservedBook} />);
 
-    fireEvent.click(screen.getByRole("button", { name: "Cancel Reservation" }));
+    fireEvent.click(screen.getByRole("button", { name: "Cancel Hold" }));
     await waitFor(() =>
       expect(mockSetBook).toHaveBeenCalledWith(unreservedBook, reservedBook.id)
     );
@@ -310,7 +309,7 @@ describe("ReservedBook", () => {
     });
 
     expect(screen.getByRole("status")).toHaveTextContent(
-      "Reservation for The Mayan Secrets cancelled."
+      "Hold for The Mayan Secrets cancelled."
     );
   });
 

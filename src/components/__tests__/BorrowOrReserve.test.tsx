@@ -18,11 +18,13 @@ test("shows correct button for borrowable book", async () => {
   expect(screen.getByRole("button", { name: "Borrow" })).toBeInTheDocument();
 });
 
-test("shows reserve button for reservable book", () => {
+test("shows hold button for reservable book", () => {
   setup(
     <BorrowOrReserve placement="details" isBorrow={false} borrowUrl="/url" />
   );
-  expect(screen.getByRole("button", { name: "Reserve" })).toBeInTheDocument();
+  expect(
+    screen.getByRole("button", { name: "Place Hold" })
+  ).toBeInTheDocument();
 });
 
 /**
@@ -164,7 +166,9 @@ describe("Preview button (via BorrowOrReserveOrPreview)", () => {
         previewUrl="/preview"
       />
     );
-    expect(screen.getByRole("button", { name: "Reserve" })).toBeInTheDocument();
+    expect(
+      screen.getByRole("button", { name: "Place Hold" })
+    ).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Preview" })).toBeInTheDocument();
   });
 });

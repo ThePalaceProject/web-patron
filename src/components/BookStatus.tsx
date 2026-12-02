@@ -19,7 +19,7 @@ const BookStatus: React.FC<{
       : status === "reservable"
         ? t("bookStatus.unavailable", "Unavailable")
         : status === "reserved"
-          ? t("bookStatus.reserved", "Reserved")
+          ? t("bookStatus.holdPlaced", "Hold Placed")
           : status === "on-hold"
             ? t("bookStatus.readyToBorrow", "Ready to Borrow")
             : t("bookStatus.unsupported", "Unsupported");
