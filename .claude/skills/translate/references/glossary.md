@@ -103,28 +103,34 @@ site, not the lemma.
 **Button convention:** German, French, and Spanish use the infinitive. Italian uses the
 second-person imperative (see Register, above).
 
-| Action   | Role     | German        | French            | Spanish              | Italian            |
-| -------- | -------- | ------------- | ----------------- | -------------------- | ------------------ |
-| borrow   | button   | Ausleihen     | Emprunter         | Pedir prestado       | Prendi in prestito |
-|          | progress | Ausleihe...   | Emprunt...        | Pidiendo prestado... | Prestito...        |
-| reserve  | button   | Vormerken     | Réserver          | Reservar             | Prenota            |
-|          | progress | Vormerkung... | Réservation...    | Reservando...        | Prenotazione...    |
-| return   | button   | Zurückgeben   | Rendre            | Devolver             | Restituisci        |
-|          | progress | Rückgabe...   | Retour...         | Devolviendo...       | Restituzione...    |
-| cancel   | button   | Abbrechen     | Annuler           | Cancelar             | Annulla            |
-|          | progress | Abbruch...    | Annulation...     | Cancelando...        | Annullamento...    |
-| sign in  | button   | Anmelden      | Se connecter      | Iniciar sesión       | Accedi             |
-|          | progress | Anmeldung...  | Connexion...      | Iniciando sesión...  | Accesso...         |
-| sign out | button   | Abmelden      | Se déconnecter    | Cerrar sesión        | Esci               |
-| read     | button   | Lesen         | Lire              | Leer                 | Leggi              |
-| listen   | button   | Hören         | Écouter           | Escuchar             | Ascolta            |
-| download | button   | Laden         | Télécharger       | Descargar            | Scarica            |
-|          | progress | Download...   | Téléchargement... | Descargando...       | Download...        |
-| open     | progress | Öffnen...     | Ouverture...      | Abriendo...          | Apertura...        |
-| search   | button   | Suchen        | Rechercher        | Buscar               | Cerca              |
-|          | noun     | Suche         | Recherche         | Búsqueda             | Ricerca            |
-| filter   | button   | Filtern       | Filtrer           | Filtrar              | Filtra             |
-|          | noun     | Filter        | Filtre            | Filtro               | Filtro             |
+| Action      | Role     | German               | French                 | Spanish              | Italian                 |
+| ----------- | -------- | -------------------- | ---------------------- | -------------------- | ----------------------- |
+| borrow      | button   | Ausleihen            | Emprunter              | Pedir prestado       | Prendi in prestito      |
+|             | progress | Ausleihe...          | Emprunt...             | Pidiendo prestado... | Prestito...             |
+| place hold  | button   | Vormerken            | Réserver               | Reservar             | Prenota                 |
+|             | progress | Vormerkung...        | Réservation...         | Reservando...        | Prenotazione...         |
+| cancel hold | button   | Vormerkung abbrechen | Annuler la réservation | Cancelar la reserva  | Annulla la prenotazione |
+| return      | button   | Zurückgeben          | Rendre                 | Devolver             | Restituisci             |
+|             | progress | Rückgabe...          | Retour...              | Devolviendo...       | Restituzione...         |
+| cancel      | button   | Abbrechen            | Annuler                | Cancelar             | Annulla                 |
+|             | progress | Abbruch...           | Annulation...          | Cancelando...        | Annullamento...         |
+| sign in     | button   | Anmelden             | Se connecter           | Iniciar sesión       | Accedi                  |
+|             | progress | Anmeldung...         | Connexion...           | Iniciando sesión...  | Accesso...              |
+| sign out    | button   | Abmelden             | Se déconnecter         | Cerrar sesión        | Esci                    |
+| read        | button   | Lesen                | Lire                   | Leer                 | Leggi                   |
+| listen      | button   | Hören                | Écouter                | Escuchar             | Ascolta                 |
+| download    | button   | Laden                | Télécharger            | Descargar            | Scarica                 |
+|             | progress | Download...          | Téléchargement...      | Descargando...       | Download...             |
+| open        | progress | Öffnen...            | Ouverture...           | Abriendo...          | Apertura...             |
+| search      | button   | Suchen               | Rechercher             | Buscar               | Cerca                   |
+|             | noun     | Suche                | Recherche              | Búsqueda             | Ricerca                 |
+| filter      | button   | Filtern              | Filtrer                | Filtrar              | Filtra                  |
+|             | noun     | Filter               | Filtre                 | Filtro               | Filtro                  |
+
+**"Place hold" is one verb, not two words.** English says "Place Hold" because US libraries say
+_hold_, not _reserve_. Every target language already has a single library verb for this (the same
+one that translates the noun _hold_), so do not translate it word by word. `Platzieren`,
+`Placer une réservation`, `Colocar una reserva` and `Metti in prenotazione` are all wrong.
 
 ### Progress strings
 
@@ -170,20 +176,20 @@ different verbs everywhere but English. The navigation sense never takes the cir
 
 ## Availability states
 
-English distinguishes three hold-related states; all four target languages collapse _reserve_ and
-_hold_ into a single verb, so the distinction has to be carried by the noun or the adjective.
-These are the `BookStatus.tsx` labels.
+English distinguishes three hold-related states. All four target languages use one library verb
+for placing a hold (`vormerken`, `réserver`, `reservar`, `prenotare`), so the noun or adjective
+has to carry the difference. These are the `BookStatus.tsx` labels.
 
 | English (status)    | Meaning                          | German            | French             | Spanish            | Italian             |
 | ------------------- | -------------------------------- | ----------------- | ------------------ | ------------------ | ------------------- |
 | Available to borrow | copies free, no hold needed      | Verfügbar         | Disponible         | Disponible         | Disponibile         |
 | Unavailable         | all copies out, hold placeable   | Nicht verfügbar   | Indisponible       | No disponible      | Non disponibile     |
-| Reserved            | hold placed, patron is in queue  | Vorgemerkt        | Réservé            | Reservado          | Prenotato           |
+| Hold Placed         | patron is in the queue           | Vorgemerkt        | Réservé            | Reservado          | Prenotato           |
 | Ready to Borrow     | hold came in, waiting for patron | Jetzt ausleihbar  | Prêt à emprunter   | Reserva disponible | Prenotazione pronta |
 | Unsupported         | format the app cannot open       | Nicht unterstützt | Non pris en charge | No compatible      | Non supportato      |
 
 The constraint that matters: **"Ready to Borrow" must be distinguishable from both "Available to
-borrow" and "Reserved."** A patron seeing the same word for "anyone can borrow this" and "your
+borrow" and "Hold Placed."** A patron seeing the same word for "anyone can borrow this" and "your
 hold is waiting" has lost the only information the status carries. If a layout forces a shorter
 rendering, preserve that distinction over brevity.
 

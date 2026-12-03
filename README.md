@@ -498,7 +498,7 @@ The domain prefixes currently in use:
 
 | Prefix     | Holds                                     | Example                        |
 | ---------- | ----------------------------------------- | ------------------------------ |
-| `actions.` | Button labels and their loading states    | `actions.cancelReservation`    |
+| `actions.` | Button labels and their loading states    | `actions.cancelHold`           |
 | `alt.`     | Alternative text                          | `alt.bookCover`                |
 | `auth.`    | Sign-in copy shared by the auth handlers  | `auth.loggingInWithMethod`     |
 | `error.`   | General error messages                    | `error.unknown`                |
