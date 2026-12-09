@@ -234,11 +234,11 @@ describe("ReservableBook", () => {
     setup(<FulfillmentCard book={reservableBook} />, {
       user: { isAuthenticated: true }
     });
-    const reserveButton = await screen.findByText("Place Hold");
-    expect(reserveButton).toBeInTheDocument();
+    const holdButton = await screen.findByText("Place Hold");
+    expect(holdButton).toBeInTheDocument();
 
     // click hold
-    fireEvent.click(reserveButton);
+    fireEvent.click(holdButton);
 
     // the hold button should be gone now
     await waitForElementToBeRemoved(() =>

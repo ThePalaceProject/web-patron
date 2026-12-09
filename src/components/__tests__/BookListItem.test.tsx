@@ -188,7 +188,7 @@ describe("ReservableBook", () => {
       }
     });
 
-    // click borrow
+    // place hold
     fireEvent.click(screen.getByText("Place Hold"));
     expect(mockFetchBook).toHaveBeenCalledTimes(1);
     expect(mockFetchBook).toHaveBeenCalledWith(
@@ -196,11 +196,11 @@ describe("ReservableBook", () => {
       "http://test-cm.com/catalogUrl",
       "user-token"
     );
-    const borrowButton = screen.getByRole("button", {
+    const holdButton = screen.getByRole("button", {
       name: "Placing Hold..."
     });
-    expect(borrowButton).toBeInTheDocument();
-    expect(borrowButton).toHaveAttribute("disabled", "");
+    expect(holdButton).toBeInTheDocument();
+    expect(holdButton).toHaveAttribute("disabled", "");
 
     // we revalidate the loans
     await waitFor(() =>
