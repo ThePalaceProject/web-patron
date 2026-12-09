@@ -20,16 +20,16 @@ beforeEach(() => {
 test("renders cancel button and preview button when both urls provided", () => {
   setup(
     <CancelOrReturnOrPreview
-      text="Cancel Reservation"
+      text="Cancel Hold"
       loadingText="Cancelling..."
-      successMessage="Reservation cancelled."
+      successMessage="Hold cancelled."
       revokeUrl="/revoke"
       id="book-id"
       previewUrl="https://example.com/preview"
     />
   );
   expect(
-    screen.getByRole("button", { name: "Cancel Reservation" })
+    screen.getByRole("button", { name: "Cancel Hold" })
   ).toBeInTheDocument();
   expect(screen.getByRole("button", { name: "Preview" })).toBeInTheDocument();
 });
@@ -37,16 +37,16 @@ test("renders cancel button and preview button when both urls provided", () => {
 test("renders only preview button when cancel url is null", () => {
   setup(
     <CancelOrReturnOrPreview
-      text="Cancel Reservation"
+      text="Cancel Hold"
       loadingText="Cancelling..."
-      successMessage="Reservation cancelled."
+      successMessage="Hold cancelled."
       revokeUrl={null}
       id="book-id"
       previewUrl="https://example.com/preview"
     />
   );
   expect(
-    screen.queryByRole("button", { name: "Cancel Reservation" })
+    screen.queryByRole("button", { name: "Cancel Hold" })
   ).not.toBeInTheDocument();
   expect(screen.getByRole("button", { name: "Preview" })).toBeInTheDocument();
 });
@@ -54,15 +54,15 @@ test("renders only preview button when cancel url is null", () => {
 test("renders only cancel button when preview url is excluded", () => {
   setup(
     <CancelOrReturnOrPreview
-      text="Cancel Reservation"
+      text="Cancel Hold"
       loadingText="Cancelling..."
-      successMessage="Reservation cancelled."
+      successMessage="Hold cancelled."
       revokeUrl="/revokeUrl"
       id="book-id"
     />
   );
   expect(
-    screen.getByRole("button", { name: "Cancel Reservation" })
+    screen.getByRole("button", { name: "Cancel Hold" })
   ).toBeInTheDocument();
   expect(
     screen.queryByRole("button", { name: "Preview" })
@@ -72,16 +72,16 @@ test("renders only cancel button when preview url is excluded", () => {
 test("renders only cancel button when preview url is null", () => {
   setup(
     <CancelOrReturnOrPreview
-      text="Cancel Reservation"
+      text="Cancel Hold"
       loadingText="Cancelling..."
-      successMessage="Reservation cancelled."
+      successMessage="Hold cancelled."
       revokeUrl="/revokeUrl"
       previewUrl={null}
       id="book-id"
     />
   );
   expect(
-    screen.getByRole("button", { name: "Cancel Reservation" })
+    screen.getByRole("button", { name: "Cancel Hold" })
   ).toBeInTheDocument();
   expect(
     screen.queryByRole("button", { name: "Preview" })
@@ -91,16 +91,16 @@ test("renders only cancel button when preview url is null", () => {
 test("shows error from CancelOrReturn when user is not authenticated", async () => {
   const { user } = setup(
     <CancelOrReturnOrPreview
-      text="Cancel Reservation"
+      text="Cancel Hold"
       loadingText="Cancelling..."
-      successMessage="Reservation cancelled."
+      successMessage="Hold cancelled."
       revokeUrl="/revoke"
       id="book-id"
     />,
     { user: { isAuthenticated: false, token: undefined } }
   );
 
-  await user.click(screen.getByRole("button", { name: "Cancel Reservation" }));
+  await user.click(screen.getByRole("button", { name: "Cancel Hold" }));
 
   expect(screen.getByText("Error: You must be signed in.")).toBeInTheDocument();
 });
@@ -108,9 +108,9 @@ test("shows error from CancelOrReturn when user is not authenticated", async () 
 test("shows server errors from CancelOrReturn", async () => {
   const { user } = setup(
     <CancelOrReturnOrPreview
-      text="Cancel Reservation"
+      text="Cancel Hold"
       loadingText="Cancelling..."
-      successMessage="Reservation cancelled."
+      successMessage="Hold cancelled."
       revokeUrl="/revoke"
       id="book-id"
     />
@@ -124,7 +124,7 @@ test("shows server errors from CancelOrReturn", async () => {
     })
   );
 
-  await user.click(screen.getByRole("button", { name: "Cancel Reservation" }));
+  await user.click(screen.getByRole("button", { name: "Cancel Hold" }));
 
   await waitFor(() => {
     expect(
@@ -141,15 +141,15 @@ test("announces the success message once the book is updated", async () => {
   mockedFetchBook.mockResolvedValueOnce(fixtures.borrowableBook);
   const { user } = setup(
     <CancelOrReturnOrPreview
-      text="Cancel Reservation"
+      text="Cancel Hold"
       loadingText="Cancelling..."
-      successMessage="Reservation cancelled."
+      successMessage="Hold cancelled."
       revokeUrl="/revoke"
       id="book-id"
     />
   );
 
-  await user.click(screen.getByRole("button", { name: "Cancel Reservation" }));
+  await user.click(screen.getByRole("button", { name: "Cancel Hold" }));
   await waitFor(() =>
     expect(fixtures.mockSetBook).toHaveBeenCalledWith(
       fixtures.borrowableBook,
@@ -160,9 +160,7 @@ test("announces the success message once the book is updated", async () => {
     jest.advanceTimersByTime(ANNOUNCE_DELAY_MS);
   });
 
-  expect(screen.getByRole("status")).toHaveTextContent(
-    "Reservation cancelled."
-  );
+  expect(screen.getByRole("status")).toHaveTextContent("Hold cancelled.");
 });
 
 test("shows error from PreviewButton when preview URL is non-https", async () => {
@@ -170,9 +168,9 @@ test("shows error from PreviewButton when preview URL is non-https", async () =>
 
   const { user } = setup(
     <CancelOrReturnOrPreview
-      text="Cancel Reservation"
+      text="Cancel Hold"
       loadingText="Cancelling..."
-      successMessage="Reservation cancelled."
+      successMessage="Hold cancelled."
       revokeUrl="/revoke"
       id="book-id"
       previewUrl="http://example.com/preview"

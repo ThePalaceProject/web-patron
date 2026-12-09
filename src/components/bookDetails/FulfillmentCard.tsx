@@ -69,13 +69,13 @@ const FulfillmentContent: React.FC<{
       <CancelOrReturnOrPreview
         revokeUrl={book.revokeUrl}
         previewUrl={book.previewUrl}
-        text={t("actions.cancelReservation", "Cancel Reservation", {
+        text={t("actions.cancelHold", "Cancel Hold", {
           ns: "common"
         })}
         loadingText={t("actions.cancelling", "Cancelling...", { ns: "common" })}
         successMessage={t(
-          "actions.reservationCancelled",
-          "Reservation for {{title}} cancelled.",
+          "actions.holdCancelled",
+          "Hold for {{title}} cancelled.",
           { title: book.title, ns: "common" }
         )}
         id={book.id}
